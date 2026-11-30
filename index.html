@@ -9,20 +9,21 @@
   *{box-sizing:border-box;margin:0;padding:0}
   :root{color-scheme:dark}  html,body{height:100%;background:#000;color:var(--tekst);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
   body{overflow:hidden}
+  
   .stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg);container-type:size;display:grid;grid-template-rows:6.5cqh 1fr;overflow:hidden}
-  .top{display:flex;align-items:center;gap:2cqw;padding:0 1.6cqw;border-bottom:1px solid var(--line)}
+
+  
+  .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw;padding:0 1.6cqw;border-bottom:1px solid var(--line)}
   .maerke{font-weight:700;letter-spacing:.18em;font-size:1cqw;color:var(--dæmp)}
   .maerke b{color:var(--guld);font-weight:700}
   .faner{display:flex;gap:.6cqw;margin-left:auto;margin-right:auto}
   .fane{font-size:1.25cqw;padding:.8cqh 2.2cqw;border-radius:99px;color:var(--dæmp);border:1px solid transparent;cursor:pointer}
   .fane.on{color:var(--tekst);background:var(--panel2);border-color:var(--line)}
-  .bpm{display:flex;align-items:center;gap:.7cqw;font-size:1.15cqw;color:var(--dæmp)}
-  .bpm strong{color:var(--tekst);font-size:1.5cqw;font-variant-numeric:tabular-nums}
-  .puls{width:.8cqw;height:.8cqw;border-radius:50%;background:var(--guld);animation:puls .484s infinite}
-  @keyframes puls{0%{opacity:1;transform:scale(1)}60%{opacity:.25;transform:scale(.7)}100%{opacity:.25}}
 
   .side{display:none;padding:1.2cqw 1.6cqw 1.4cqw;gap:1.1cqw;min-height:0}
   .side.on{display:grid}
+
+  
   #dj{grid-template-columns:24fr 52fr 24fr;grid-template-rows:1fr 17cqh}
   .boks{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:1cqw;display:flex;flex-direction:column;gap:.8cqw;min-height:0}
   .titel{font-size:.85cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--dæmp);display:flex;justify-content:space-between;align-items:center}
@@ -32,22 +33,29 @@
   .knap svg{width:2.1cqw;height:2.1cqw;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .knap.on{border-color:var(--guld);box-shadow:0 0 0 1px var(--guld) inset,0 0 1.6cqw -0.4cqw var(--guld);color:#fff}
   .knap small{font-size:.8cqw;color:var(--dæmp)}
+
+  
   .energi{display:grid;grid-template-rows:repeat(3,1fr);gap:.7cqw;flex:1}
   .auto{flex-direction:row;justify-content:flex-start;gap:1.2cqw;padding:0 1.2cqw;overflow:hidden}
   .auto .nr{font-size:2.6cqw;font-weight:700;width:2.4cqw;text-align:center}
+  
   .auto .ord{display:flex;flex-direction:column;align-items:stretch;gap:.8cqw;font-size:1.6cqw;font-weight:600;flex:1}
   .auto .drift{display:grid;grid-template-columns:repeat(8,1fr);gap:.45cqw;opacity:.45;transition:opacity .3s}
   .auto .drift i{border-radius:50%;aspect-ratio:1;transition:background-color .12s linear}
-  .auto .drift.pust i{transition:background-color 1.5s ease}
+  .auto .drift.pust i{transition:background-color 1.5s ease} 
   .stage.slag::after{content:'';position:absolute;inset:0;background:#fff;pointer-events:none;animation:slag .35s ease-out forwards}
   @keyframes slag{from{opacity:.35}to{opacity:0}}
   .auto.on .drift{opacity:1}
+  
   #dj>.boks{transition:filter .35s,opacity .35s}
   #dj>.boks.autokorer{filter:grayscale(1);opacity:.45}
+
+  
   .farver{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:.6cqw;flex:2;min-height:0}
   .farve{aspect-ratio:1.9;border-radius:.7cqw;border:1px solid var(--line);cursor:pointer;position:relative;display:flex;align-items:flex-end;padding:.35cqw .5cqw;font-size:.8cqw;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.6)}
   .farve.on{outline:.22cqw solid #fff;outline-offset:.15cqw}
   .saet{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:.6cqw;flex:1;min-height:0}
+  
   #dj .farve{aspect-ratio:auto;font-size:1cqw}
   .seg{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:.2cqw}
   .seg b{font-weight:500;font-size:.8cqw;padding:.25cqw .8cqw;border-radius:99px;color:var(--dæmp);cursor:pointer}
@@ -59,15 +67,21 @@
   .chips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.5cqw}
   .chips .knap{flex-direction:row;height:7.5cqh;font-size:1.15cqw;gap:.4cqw;white-space:nowrap}
   .chips .knap svg{width:1.4cqw;height:1.4cqw}
+
+  
   .hold{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.7cqw;flex:1}
   .hold .knap{font-size:1.15cqw}
   .hold .knap svg{width:2.6cqw;height:2.6cqw}
+  
   .knap.h.on::after{content:"slip for at stoppe";position:absolute;bottom:.6cqw;font-size:.8cqw;color:var(--guld)}
   .hold .knap.on{background:#3a2c14}
+  
   .drop{flex:0 0 15cqh;font-size:1.8cqw;font-weight:700;letter-spacing:.12em;background:linear-gradient(180deg,#3b2a10,#241a0b);border-color:var(--guld-dyb)}
   .drop small{letter-spacing:0;font-weight:400}
   .drop.on{border-color:var(--guld);color:#fff;animation:droppuls .484s infinite alternate}
   @keyframes droppuls{from{box-shadow:0 0 0 1px var(--guld) inset,0 0 1cqw -0.3cqw var(--guld)}to{box-shadow:0 0 0 1px var(--guld) inset,0 0 2.6cqw 0 var(--guld)}}
+
+  
   .fadere{grid-column:1/-1;display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:.8cqw}
   .fader.lys{border-color:var(--guld-dyb)}
   .fader.lys .spor{width:55%}
@@ -87,7 +101,8 @@
   .spor{width:42%;background:#0b0a09;border-radius:.6cqw;position:relative;overflow:hidden;cursor:ns-resize;border:1px solid var(--line)}
   .fyld{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,var(--guld-dyb),var(--guld));border-radius:.5cqw}
   .fader .navn{display:flex;flex-direction:column;align-items:center;gap:.25cqw;font-size:.95cqw}
-  #dj .fadere .fader{grid-template-columns:1fr auto;grid-template-rows:auto 1fr;justify-items:stretch;align-items:center;padding:.9cqw 1.6cqw 1.3cqw;gap:1.5cqw 1cqw}
+  
+  #dj .fadere .fader{grid-template-columns:1fr auto;grid-template-rows:auto 1fr;justify-items:stretch;align-items:center;padding:.9cqw 1.6cqw 1.3cqw;gap:1.5cqw 1cqw} 
   #dj .fadere .navn{flex-direction:row;gap:.45cqw;grid-row:1;grid-column:1}
   #dj .fadere .pct{grid-row:1;grid-column:2}
   #dj .fadere .spor{grid-row:2;grid-column:1/-1;width:auto;height:100%;cursor:ew-resize}
@@ -100,6 +115,8 @@
   #dj .fadere .lys .spor::before,#dj .fadere .lys .spor::after{background:linear-gradient(var(--dæmp),var(--dæmp)) 30% 0/1.5px 100% no-repeat,linear-gradient(var(--dæmp),var(--dæmp)) 60% 0/1.5px 100% no-repeat}
   #dj .fadere .fader.lys .spor{width:auto}
   .fader .navn svg{width:1.5cqw;height:1.5cqw;stroke:var(--tekst);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  
   #band{grid-template-columns:1fr 16cqw;gap:1.2cqw}
   .bandknap{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1cqw}
   .bandknap .knap{font-size:2cqw;font-weight:600}
@@ -117,7 +134,8 @@
   .vk i svg{width:2.2cqw;height:2.2cqw;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--tekst,#eee)}
   .vk.tryk i{border-color:var(--guld);box-shadow:0 0 1.4cqw -.2cqw var(--guld)}
   .hojre .fader{grid-template-rows:auto 1fr auto}
-  .tap{font-size:1.6cqw;font-weight:600}
+
+  
   #tek{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.2cqw}
   #tek .lamper{grid-column:1/-1}
   .tekfad.syv{grid-template-columns:repeat(6,1fr)}
@@ -143,9 +161,11 @@
       <div class="fane" data-side="band">Band</div>
       <div class="fane" data-side="tek">Indstillinger</div>
     </div>
-    <div class="bpm"><div class="puls"></div><strong>124</strong> BPM fra pulten</div>
   </div>
+
+  
   <div class="side on" id="dj">
+    
     <div class="boks">
       <div class="titel">Auto</div>
       <div class="energi gruppe">
@@ -155,6 +175,8 @@
       </div>
       <div class="knap drop" id="drop">DROP<small>tryk, når droppet kommer</small></div>
     </div>
+
+    
     <div class="boks">
       <div class="titel">Farver <span class="seg gruppe"><em>fade</em><b>0 s</b><b class="on">1 s</b><b>3 s</b></span></div>
       <div class="farver gruppe">
@@ -212,6 +234,8 @@
         </div>
       </div>
     </div>
+
+    
     <div class="boks">
       <div class="titel">Hold fingeren på</div>
       <div class="titel"><span>strobe-fart</span><span class="seg gruppe"><b>1/2</b><b class="on">1/4</b><b>1/8</b><b>1/16</b></span></div>
@@ -222,6 +246,8 @@
         <div class="knap h"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Blackout<small>fader ind og ud</small></div>
       </div>
     </div>
+
+    
     <div class="fadere">
       <div class="fader lys" data-v="60"><div class="pct"></div><div class="spor"><div class="fyld"></div></div><div class="navn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Lysstyrke</div></div>
       <div class="fader anb" data-v="50"><div class="pct"></div><div class="spor"><div class="fyld"></div></div><div class="navn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg>Diskokugle</div></div>
@@ -230,6 +256,9 @@
       <div class="fader tempo" data-v="50" data-ord="lidt,normal,meget"><div class="pct"></div><div class="spor"><div class="fyld"></div></div><div class="navn"><svg viewBox="0 0 24 24"><path d="M5 15a4 4 0 0 1 2-7.5 5 5 0 0 1 9.5 1A3.5 3.5 0 0 1 17 15z"/><path d="M8 19h8"/></svg>Hazer</div></div>
     </div>
   </div>
+
+
+  
   <div class="side" id="band">
     <div class="bandv">
       <div class="bandknap gruppe">
@@ -251,9 +280,10 @@
     </div>
     <div class="hojre">
       <div class="fader" data-v="80"><div class="pct"></div><div class="spor"><div class="fyld"></div></div><div class="navn"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="5"/><path d="M9 21h6M12 15v6"/></svg>Lys på scenen</div></div>
-      <div class="knap tap" id="tap">TAP<small>slå takten</small></div>
     </div>
   </div>
+
+  
   <div class="side" id="tek">
     <div class="boks">
       <div class="titel">Start og luk</div>
@@ -277,7 +307,7 @@
     </div>
     <div class="boks lamper">
       <div class="titel">Lamper <span style="text-transform:none;letter-spacing:0;color:var(--dæmp)">sættes én gang til stedet</span></div>
-      <div class="tekfad syv">
+      <div class="tekfad syv"> 
         <div class="fader" data-v="100"><div class="pct"></div><div class="spor"><div class="fyld"></div></div><div class="navn"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="8" rx="2"/><path d="M12 11v3M7 21l5-7 5 7"/></svg>Spikie</div></div>
         <div class="fader" data-v="60"><div class="pct"></div><div class="spor"><div class="fyld"></div></div><div class="navn"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>LED bar</div></div>
         <div class="fader" data-v="50"><div class="pct"></div><div class="spor"><div class="fyld"></div></div><div class="navn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 9V3M12 15v6M9 12H3M15 12h6"/></svg>Quad Phase</div></div>
@@ -294,21 +324,21 @@
   const scene=document.querySelector('.stage');
   const pas=()=>{const k=Math.min(innerWidth/1600,innerHeight/900);scene.style.transform=`translate(${(innerWidth-1600*k)/2}px,${(innerHeight-900*k)/2}px) scale(${k})`};
   addEventListener('resize',pas);pas();
-
+  
   document.querySelectorAll('.fane').forEach(f=>f.onclick=()=>{
     document.querySelectorAll('.fane').forEach(x=>x.classList.toggle('on',x===f));
     document.querySelectorAll('.side').forEach(s=>s.classList.toggle('on',s.id===f.dataset.side));
   });
-
+  
   document.querySelectorAll('.gruppe').forEach(g=>{
     const valg=[...g.children].filter(c=>c.matches('.knap:not(.h),.farve,b'));
     valg.forEach(v=>v.addEventListener('click',()=>valg.forEach(x=>x.classList.toggle('on',x===v))));
   });
-
+  
   const alleFarver=[...document.querySelectorAll('.farve')];
   alleFarver.forEach(v=>v.addEventListener('click',()=>alleFarver.forEach(x=>x.classList.toggle('on',x===v))));
-
-
+  
+  
   const tekK=[...document.querySelectorAll('.tekgrid .knap:not(.h)')], startLuk=tekK.slice(0,2);
   tekK.forEach(k=>k.addEventListener('click',()=>{
     if(startLuk.includes(k)) startLuk.forEach(x=>x.classList.toggle('on',x===k&&!k.classList.contains('on')));
@@ -318,38 +348,38 @@
     k.addEventListener('pointerdown',()=>k.classList.add('on'));
     ['pointerup','pointerleave','pointercancel'].forEach(e=>k.addEventListener(e,()=>k.classList.remove('on')));
   });
-
+  
   document.querySelectorAll('.fader').forEach(f=>{
     const spor=f.querySelector('.spor'),fyld=f.querySelector('.fyld'),pct=f.querySelector('.pct');
-    const fart=f.classList.contains('tempo'), ord=(f.dataset.ord||'').split(',');
-    const saet=v=>{v=Math.max(0,Math.min(100,Math.round(v)));const anb=f.classList.contains('anb');
-    if(fart)[20,50,80].forEach(t=>{if(Math.abs(v-t)<=6)v=t});if(anb)[25,50].forEach(t=>{if(Math.abs(v-t)<=6)v=t});const lys=f.classList.contains('lys');if(lys)[30,60].forEach(t=>{if(Math.abs(v-t)<=6)v=t});
+    const fart=f.classList.contains('tempo'), ord=(f.dataset.ord||'').split(','); 
+    const saet=v=>{v=Math.max(0,Math.min(100,Math.round(v)));const anb=f.classList.contains('anb'); 
+    if(fart)[20,50,80].forEach(t=>{if(Math.abs(v-t)<=6)v=t});if(anb)[25,50].forEach(t=>{if(Math.abs(v-t)<=6)v=t});const lys=f.classList.contains('lys');if(lys)[30,60].forEach(t=>{if(Math.abs(v-t)<=6)v=t}); 
     fyld.style.height=v+'%';f.style.setProperty('--v',v+'%');
       pct.textContent=fart?ord[v<35?0:v>65?2:1]:anb&&v===50?'anbefalet':anb&&v===25?'dæmpet':lys&&v===30?'åben':lys&&v===60?'normal':v+' %'};
     f._saet=saet;
     saet(+f.dataset.v);
-    const ned=!!f.closest('#dj .fadere');
+    const ned=!!f.closest('#dj .fadere'); 
     const flyt=e=>{const r=spor.getBoundingClientRect();saet(ned?(e.clientX-r.left)/r.width*100:(r.bottom-e.clientY)/r.height*100)};
     spor.addEventListener('pointerdown',e=>{spor.setPointerCapture(e.pointerId);flyt(e);spor.onpointermove=flyt});
     spor.addEventListener('pointerup',()=>spor.onpointermove=null);
   });
-
-
-
-
+  
+  
+  
+  
   const BL='#2f3bff',LI='#7a2cff',RAV='#ff9a2f',VH='#ffd9a3',HG='#12b89a',BA='#2f6bff',
         R='#e3122e',O='#ff7a12',G='#ffc21a',GR='#12c45a',B='#1f4fff',P='#ff2fa8',H='#f4f6ff',L='#8a2fff',
         REGNBUE=[R,O,G,GR,B,L];
   const AUTO={
-    1:{pal:[[BL,LI],[RAV,VH],[HG,BA]],fill:4000,hold:7000},
-    2:{pal:[[O,G,P],[R,H],[R,B],[O,GR],[P,GR],REGNBUE],fill:1500,hold:2500},
-    3:{pal:[[R,P,B],REGNBUE],fill:400,hold:1600}
+    1:{pal:[[BL,LI],[RAV,VH],[HG,BA]],fill:4000,hold:7000},                                      
+    2:{pal:[[O,G,P],[R,H],[R,B],[O,GR],[P,GR],REGNBUE],fill:1500,hold:2500},                     
+    3:{pal:[[R,P,B],REGNBUE],fill:400,hold:1600}                                                
   };
-
-
+  
+  
   const DROP={on:false,t0:0,look:-1};
   document.querySelectorAll('.auto').forEach((b,i)=>{
-    const a=AUTO[i+1], d=b.querySelector('.drift'), N=8;
+    const a=AUTO[i+1], d=b.querySelector('.drift'), N=8; 
     for(let k=0;k<N;k++) d.appendChild(document.createElement('i'));
     const cel=[...d.children]; let aktiv=false, cur=0, nxt=0, t0=0, ord=[];
     const bland=()=>{ord=[...Array(N).keys()].sort(()=>Math.random()-.5)};
@@ -359,12 +389,12 @@
     hvil();
     let varDrop=false, sidst=-1;
     const dropTegn=nu=>{ varDrop=true; const t=nu-DROP.t0, F=a.pal[cur][0];
-      if(t<250){cel.forEach(c=>c.style.backgroundColor=H);sidst=-1;return}
-      const trin=Math.floor(t/[240,160,110][i]); if(trin===sidst)return; sidst=trin;
+      if(t<250){cel.forEach(c=>c.style.backgroundColor=H);sidst=-1;return}             
+      const trin=Math.floor(t/[240,160,110][i]); if(trin===sidst)return; sidst=trin;     
       cel.forEach((c,k)=>{ let hvid;
-        if(DROP.look===0) hvid=(Math.floor(Math.abs(k-3.5))+trin)%3===0;
-        else if(DROP.look===1) hvid=Math.random()<.3;
-        else { const q=trin%14; hvid=k===(q<8?q:14-q) }
+        if(DROP.look===0) hvid=(Math.floor(Math.abs(k-3.5))+trin)%3===0;                
+        else if(DROP.look===1) hvid=Math.random()<.3;                                     
+        else { const q=trin%14; hvid=k===(q<8?q:14-q) }                                   
         c.style.backgroundColor=hvid?H:F });
     };
     setInterval(()=>{
@@ -379,17 +409,17 @@
     },40);
   });
 
-
+  
   const autoK=[...document.querySelectorAll('.auto')], manuel=document.querySelectorAll('#dj>.boks')[1];
   const opd=()=>manuel.classList.toggle('autokorer',autoK.some(b=>b.classList.contains('on')));
   autoK.forEach(b=>{let var_;b.addEventListener('pointerdown',()=>var_=b.classList.contains('on'));
     b.addEventListener('click',()=>{if(var_)b.classList.remove('on');opd()})});
-  const tempoF=[...document.querySelectorAll('#dj .fader.tempo')].filter(f=>!f.dataset.ord.startsWith('lidt')), anbF=[...document.querySelectorAll('#dj .fader.anb')];
-  autoK.forEach((b,i)=>b.addEventListener('click',()=>setTimeout(()=>{if(b.classList.contains('on')){tempoF.forEach(f=>f._saet([20,50,80][i]));anbF.forEach(f=>f._saet(50))}})));
+  const tempoF=[...document.querySelectorAll('#dj .fader.tempo')].filter(f=>!f.dataset.ord.startsWith('lidt')) , anbF=[...document.querySelectorAll('#dj .fader.anb')];
+  autoK.forEach((b,i)=>b.addEventListener('click',()=>setTimeout(()=>{if(b.classList.contains('on')){tempoF.forEach(f=>f._saet([20,50,80][i]));anbF.forEach(f=>f._saet(50))}}))); 
   manuel.addEventListener('pointerdown',()=>{if(manuel.classList.contains('autokorer')){autoK.forEach(b=>b.classList.remove('on'));opd()}},true);
   opd();
 
-
+  
   const scn=document.getElementById('scene');
   document.querySelectorAll('#scenetil b').forEach((b,i)=>b.addEventListener('click',()=>scn.classList.toggle('fra',i===0)));
   const bandK=[...document.querySelectorAll('.bandknap .knap')];
@@ -400,15 +430,9 @@
     v.addEventListener('pointerup',slip); v.addEventListener('pointerleave',slip);
   });
 
-
+  
   const drop=document.getElementById('drop'),dropTekst=drop.querySelector('small');
   drop.addEventListener('click',()=>{const on=drop.classList.toggle('on');DROP.on=on;
     if(on){DROP.t0=performance.now();let n;do n=Math.floor(Math.random()*3);while(n===DROP.look);DROP.look=n;scene.classList.remove('slag');void scene.offsetWidth;scene.classList.add('slag')}
     dropTekst.textContent=on?'tryk igen for at stoppe':'tryk, når droppet kommer'});
-
-  let slag=[];
-  document.getElementById('tap').addEventListener('click',()=>{
-    const t=performance.now();slag=slag.filter(x=>t-x<3000);slag.push(t);
-    if(slag.length>1){const bpm=Math.round(60000/((slag.at(-1)-slag[0])/(slag.length-1)));document.querySelector('.bpm strong').textContent=bpm}
-  });
 </script>
