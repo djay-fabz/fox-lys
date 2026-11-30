@@ -384,7 +384,7 @@
   const opd=()=>manuel.classList.toggle('autokorer',autoK.some(b=>b.classList.contains('on')));
   autoK.forEach(b=>{let var_;b.addEventListener('pointerdown',()=>var_=b.classList.contains('on'));
     b.addEventListener('click',()=>{if(var_)b.classList.remove('on');opd()})});
-  const tempoF=[...document.querySelectorAll('#dj .fader.tempo')], anbF=[...document.querySelectorAll('#dj .fader.anb')];
+  const tempoF=[...document.querySelectorAll('#dj .fader.tempo')].filter(f=>!f.dataset.ord.startsWith('lidt')), anbF=[...document.querySelectorAll('#dj .fader.anb')];
   autoK.forEach((b,i)=>b.addEventListener('click',()=>setTimeout(()=>{if(b.classList.contains('on')){tempoF.forEach(f=>f._saet([20,50,80][i]));anbF.forEach(f=>f._saet(50))}})));
   manuel.addEventListener('pointerdown',()=>{if(manuel.classList.contains('autokorer')){autoK.forEach(b=>b.classList.remove('on'));opd()}},true);
   opd();
